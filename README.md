@@ -164,6 +164,23 @@ string token = Jose.JWT.Encode(payload, null, "none");
 **Warning:** When using a `class` as the data structure of the payload, always use nullable data types for its properties. [details](#potential-security-risk)
 
 ### Creating signed Tokens
+#### ML-DSA family (.NET 10 and supported platforms)
+ML-DSA-44, ML-DSA-65 and ML-DSA-87 use .NET's built-in `MLDsa` API. These algorithms are opt-in and must be registered in the `JwtSettings` used to encode and decode tokens. The selected JWS algorithm must match the key's `MLDsaAlgorithm`.
+
+``` cs
+using System.Security.Cryptography;
+
+var settings = new JwtSettings().RegisterJws(
+    JwsAlgorithm.ML_DSA_44,
+    new MLDsaUsingAlgorithm(MLDsaAlgorithm.MLDsa44));
+
+using MLDsa privateKey = MLDsa.GenerateKey(MLDsaAlgorithm.MLDsa44);
+string token = Jose.JWT.Encode("{\"sub\":\"user\"}", privateKey,
+    JwsAlgorithm.ML_DSA_44, settings: settings);
+```
+
+Use the corresponding `MLDsaAlgorithm.MLDsa65` or `MLDsaAlgorithm.MLDsa87` with `JwsAlgorithm.ML_DSA_65` or `JwsAlgorithm.ML_DSA_87`. Check `MLDsa.IsSupported` before using ML-DSA on a platform.
+
 #### HS-\* family
 HS256, HS384, HS512 signatures require `byte[]` array key or `Jwk` key of type `oct` of corresponding length
 

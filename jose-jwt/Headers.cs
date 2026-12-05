@@ -43,6 +43,9 @@ namespace Jose
             { JwsAlgorithm.PS256, "PS256" },
             { JwsAlgorithm.PS384, "PS384" },
             { JwsAlgorithm.PS512, "PS512" },
+            { JwsAlgorithm.ML_DSA_44, "ML-DSA-44" },
+            { JwsAlgorithm.ML_DSA_65, "ML-DSA-65" },
+            { JwsAlgorithm.ML_DSA_87, "ML-DSA-87" },
         };
 
         private readonly static Dictionary<string, JwsAlgorithm> headerToSig = new Dictionary<string, JwsAlgorithm>
@@ -60,6 +63,9 @@ namespace Jose
             { "PS256", JwsAlgorithm.PS256 },
             { "PS384", JwsAlgorithm.PS384 },
             { "PS512", JwsAlgorithm.PS512 },
+            { "ML-DSA-44", JwsAlgorithm.ML_DSA_44 },
+            { "ML-DSA-65", JwsAlgorithm.ML_DSA_65 },
+            { "ML-DSA-87", JwsAlgorithm.ML_DSA_87 },
         };
 
         private static readonly Dictionary<JweAlgorithm, string> keyToHeader = new Dictionary<JweAlgorithm, string>
