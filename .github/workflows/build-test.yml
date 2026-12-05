@@ -16,7 +16,7 @@ jobs:
       fail-fast: false # we want to see list of failing tests for each combination
       matrix:
         os: [windows-latest, ubuntu-latest, ubuntu-22.04, macos-latest]
-        framework: ['netcoreapp3.1', 'net5.0', 'net8.0']
+        framework: ['netcoreapp3.1', 'net5.0', 'net8.0', 'net10.0']
         exclude:
           - os: macos-latest
             framework: 'netcoreapp3.1'
@@ -42,6 +42,7 @@ jobs:
           3.1.x
           5.0.x
           8.0.x
+          10.0.x
 
     - name: Dotnet info
       run: |

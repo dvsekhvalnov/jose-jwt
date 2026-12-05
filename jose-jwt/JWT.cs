@@ -18,7 +18,10 @@ namespace Jose
         PS512,
         ES256, // ECDSA using P-256 curve and SHA-256 hash
         ES384, // ECDSA using P-384 curve and SHA-384 hash
-        ES512  // ECDSA using P-521 curve and SHA-512 hash
+        ES512, // ECDSA using P-521 curve and SHA-512 hash
+        ML_DSA_44,
+        ML_DSA_65,
+        ML_DSA_87
     }
 
     public enum JweAlgorithm
