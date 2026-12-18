@@ -38,7 +38,7 @@ namespace Jose
 
             if (mldsa.Algorithm != algorithm)
             {
-                throw new ArgumentException($"MLDsaUsingAlgorithm expects a key for {algorithm.Name}.", nameof(key));
+                throw new ArgumentException($"MLDsaUsingAlgorithm expects a key for {algorithm.Name}, but was given {mldsa.Algorithm.Name}", nameof(key));
             }
 
             return mldsa;
