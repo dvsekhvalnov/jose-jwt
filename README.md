@@ -9,8 +9,12 @@ JWE JSON Serialization cross-tested with [JWCrypto](https://github.com/latchset/
 Library is fully FIPS compliant since v2.1
 
 ## Which version?
+- v5.4.0 [RFC 9964](https://www.rfc-editor.org/rfc/rfc9964.html) post-quantum cryptography MS-DSA signatures support (.net10+)
+
 - v5.3.0 Extended public [SDK](#settings) to allow custom algorithms implementations. New [Elliptic Curve key utils](#conversion-of-der-encoded-signatures) to simplify conversion between P1363 and DER ASN.1 encodings.
+
 - v5.2.0 Maintenence release, added .net6 target to remove dependencies on external outdated packages
+
 - v5.1.1 Maintenence release, improved memory allocation for deflated tokens (see https://github.com/dvsekhvalnov/jose-jwt/issues/258, https://github.com/dvsekhvalnov/jose-jwt/issues/257)
 
 - v5.1 support for experimental algorithms RSA-OAEP-384, RSA-OAEP-512 and forced strict AES-GCM to avoid trancated tags (see https://github.com/dotnet/runtime/issues/71366)
@@ -55,10 +59,11 @@ Library is fully FIPS compliant since v2.1
 > - `Security.Cryptography.RsaKey` to `Jose.keys.RsaKey`
 
 ## OS cross compatibility
-| .Net version | Windows | Linux | Mac OS | FreeBSD v14 |
+| .Net version | Windows | Linux | Mac OS | FreeBSD v14+ |
 | --- | :---: | :---: | :---: | :---: |
 | netcoreapp2.1 | ✅ | ✅ |    |   |
 | netcoreapp3.1 | ✅ | ✅ | ✅ |   |
+| net 10.0      | ✅ | ✅ | ✅ | ✅ |
 | net 8.0       | ✅ | ✅ | ✅ | ✅ |
 | net 5.0       | ✅ | ✅ | ✅ |    |
 | net 4.7       | ✅ |   |    |    |
@@ -81,6 +86,7 @@ AES Key Wrap implementation ideas and test data from http://www.cryptofreak.org/
 - ECDSA signatures with ES256, ES384 and ES512.
 - RSASSA-PKCS1-V1_5 signatures with RS256, RS384 and RS512.
 - RSASSA-PSS signatures (probabilistic signature scheme with appendix) with PS256, PS384 and PS512.
+- ML-DSA signatures (post-quantum cryptography) with ML-DSA-44, ML-DSA-65, ML-DSA-87.
 - NONE (unprotected) plain text algorithm without integrity protection
 
 **Encryption**
@@ -104,6 +110,7 @@ AES Key Wrap implementation ideas and test data from http://www.cryptofreak.org/
 - HMAC signatures with HS256, HS384 and HS512.
 - ECDSA signatures with ES256, ES384 and ES512.
 - RSASSA-PKCS1-V1_5 signatures with RS256, RS384 and RS512.
+- ML-DSA signatures (post-quantum cryptography) with ML-DSA-44, ML-DSA-65, ML-DSA-87.
 - NONE (unprotected) plain text algorithm without integrity protection
 
 **Encryption**
@@ -313,6 +320,26 @@ string token=Jose.JWT.Encode(payload, privateKey, JwsAlgorithm.ES256);
 
 **NET461 and above**:
 Accepts `CngKey`, `ECDsa` and `Jwk` types of keys (see above).
+
+
+#### ML-DSA-\*  family
+**NET10+**:
+ML-DSA-44, ML-DSA-65, ML-DSA-87 accepts `MLDsa` type as a key with corresponding algorithm.
+
+``` cs
+var payload = new Dictionary<string, object>()
+{
+    { "sub", "mr.x@contoso.com" },
+    { "exp", 1300819380 }
+};
+
+
+MLDsa privateKey = MLDsa.ImportFromPem(
+    File.ReadAllText("ml-dsa-44-private.pem")
+);
+
+string token = Jose.JWT.Encode(json, privateKey, JwsAlgorithm.MLDSA44);
+```
 
 
 ### Creating encrypted Tokens
@@ -807,7 +834,6 @@ string json = Jose.JWT.Decode(token, privateKey);
 string json = Jose.JWT.Decrypt(token, secretKey);
 ```
 
-
 **PBES2-HS256+A128KW, PBES2-HS384+A192KW, PBES2-HS512+A256KW** key management algorithms expects `string` passpharase as a key
 
 ```C#
@@ -817,6 +843,20 @@ string json = Jose.JWT.Decode(token, "top secret");
 
 // starting v5 can also
 string json = Jose.JWT.Decrypt(token, secretKey);
+```
+
+**ML-DSA-44, ML-DSA-65, ML-DSA-87** signatures expects
+**NET10+**:
+`MLDsa` type as a key with corresponding algorithm.
+
+``` cs
+string token="eyJhbGciOiJNTC1EU0EtNDQiLCJ0eXAiOiJKV1QifQ.eyJoZWxsbyI6IndvcmxkIn0.QBLQbjw1MbkH22MDI-UJ4KodBARANI8gF105_7QkkpfcxvBJMwpU9_ZVv7ywaVo05u-7VUptmGLBTfnE4Q5gzDore1sasvbmoPyt17BcOwQ-UYhVv5460wVX-5OvMmapJnEas7RSgb22ZRKZGQ2AFRGQnLMRaRIyqoupsa3D657scDopECIeSJXnEaj-xJ7qegbZqsYsbzyydz2cJSIpGKg2S-H4WDrR8F71nAon2Uo3-GMtWcAVyYxJJzHbTC043R1DhUJbaeuCuR1-nFjhGhv5on0fnubLumgsYkJ5SXydetXOA-cCJ5LANTf8TiPfWz9MpWhy_3EBmq_Si5aEwUbdDy85Uw_AvmH7ZRFZtqyY_cr90YSaevY73f_u1-qHfPJe-R3tDz2qieIO3HTo1lQpRROPWAdlOngRhuskm0M_82gQobtiHcy7Pom7ZmTQBs6rckNOWql887kagT-rpr3omKUIb6_sMiNMaGwKPZzve56LzgThZ6muqjBsWlR5taos1eMRpMh38FYLrTOo01YoqI4mHlG56Kiw-izQxIEkMqj5xWEg5UaGrMML6PQDhZJKHyN-y3xl6qG6WUiGHl_oj6LAjM0oOoEsB_3QZGgrpJ3AxIT36RnypujTEMwz8jBqwFLdXbMQkXTAhBzHdwoh83svWFH32pSLBfbTlwtKN01hmNbWohnMVaYWia30xZxNRJQr0y5_oRQDpuV3IQ7MY8hygepaAKXzfnHuD8vhc0I7BSuWwCMQ3p89KgCOgvv6xQ8Vv4YupKdp6Mhtk3u74NPKDGV-Nj2nW9B4V63Uy8jfPBtmQ_RuxCJx-3bJHjEGT5Qq7NG0FDgIwBkTpo57RgapbgSt6f3wxjnt1nFfZsaduEq2wFISB0v6bNM9QRbgaMwEe4FTq8nnMGxm6oZnfdS0v1focNvgFI7enNQJvMGkqLvFFtHPgcvPBX6BEyUp_bZPTz5og-HShen_01cWoThJXac5oojLt-93t8BaOtXYfEiq3ShpvGGOXxntapqeRX8st5IQqbEQtSvMwIkClBTKum8yq6d2dKsBo0M1KebiTwV3peIjbI1mhVSaWn2MdgHkNWLOEVp1YRfLk7t0SArJD5BiDnnr8Rg_JqAH-DVbvp0SxzuXHXKuavRI8ci2oOJw4EZcKS0a118TyawEJrERJY1JgTgf0kcUiLFxu_tzYTjH3pNgG8xTVBe41mkMXnmEFYOUSO5c7Pi0TlJqQhDgfPJwFOstHEP40PwMDp7SpsvwuL52l842bP1q0_8h65f6AOS8rCdCxFTG1qLYfZYGCTtRvSaBNI6cfXpi-E0-a9rdjfoB2BuuMZP7QrrWqiSaZksyI4ffzJ-P7b1ZBK-w5fiOIG_ubk5x2vv_zAfLmYnHYrTwa7hSpM0tciKSr_fct1j-ElcmiKNQiv1efdVoS380PNs_PXw10m-AFZ5tRn5tzd5vfxGETZH31B2w_gqMN3-vntYu31xAgXFr-mNmc8h7P8V4JPagYdUj1RJssS0Q9Fpy1MZlkR-IRbOEuFv9ojM32iwJXQ2fNPsQi_7kiIC183b3Qr0VPlEjyQQTwS5x-bfA9cusokoJLXbUSeEKUJeYyw0BLRk4Q2kbWlc7ZhxslVcK4-eJnYcRebWpKug0NhWKMuLalFNHxd9FcFITBw_CP3ee2d89eqpNOPpd5qaX-w4nqWHoKj-A91WK9qmy7T_TYvIypZ9lyU2vvmdvYqEW3D_8diGcJ5yniF1P5NXT22F8gdloxWNgntEAE-VKIJlkGLww9x-VkmzsS6ELHElaDrLW97ctioSsDyH6ru76d7a5WpuYPBoZ7Iz5kvVFmEKwbr6_HXAKGDajW5_w55aFw6W1AWKrBHWN6yRt_n6uiCXHhLrhYxEMfc2gJO25ysultt7_PcaZZDOeMAMST7qvhpwkakTO3_79C6n04lrrYEc766Pns6ic720DwAOxl-JX78xVhEPSi0PCTKfl58Cv58cBdwIDhKaAAc6Av7WJKDI113AkCZ1KoZ_zZzAF_xZg-8C10v6S-yVskfF_S9-MjDYCW8_EnQ3_PbsodV8TzCP8PTsftwcFMmNPN-OX-G0EO1dJX99iNCAWFu9lnG6XUG3y0hgIZGIEUXCc-EPHaqPmjoCCttcghDbIGrIFHRB2klXC5SPYlJ_h2NF3HcywUybjrC5EU0f8tx-av2dCchR_R5WMBxtBT6Aw3wrl9myybdZ-8uu0fyjec1uaDNe8ffxu1ebKrSDHnFAjiWbvzpuWbdjx32tI5HAozyCt8Ypy8m_rRRISfQyqktOi-bLQqkG0aPrguwfD7qylUz5MoAy1h46cjAX04prkqwAOWC8zacL3cnSPyUMnLKev87FP5tQBRDWHh8Y4kqHDMva5-CpjX5zYHp-TpooQeS-sxxnO29NqTp00gdwAAUeEXrxV1CguII3oZKlZJtUy4-Y_yb9SqCDgb-KWveG1zlKXugoDboIg8N0BVX3sZDiYlqhjbvtFNel7LIAjd_om0a-b3bQzKn8BunP3CoqjUh64b16amRP-qRspNRUwzXmARj0-w_eFgKyb2Nz5dBVvnATTn0Cd7AV-wCcV1wSlpnEdjgR6h5WcSeaHt5X8qfDdAgROWUUPxheP4Shb8sy6tHsYSnkTlj2OyGe00zLSFiJZzm2T6QSURy9VHeJo937fK16sFFzfLPHttBOhjSAzpG9xoJmjV7bvYtRtLf9ZlITd8Yc2Wt23990fwpcaYVkdLjR_1J3CLXc5IZ1lKx5_vhjkUfSlQlHMMZKsl4KkR4--gEBag5XO0rFgyqZx_M7ldLKH4uu8FQvxwEvs_T3npyLKKKxefQUKu_0NjDTWGMEoRCyBd2kaRkq52G2lhJgxhGdsP8Ivc9Z2EZMwO1Bw9RZs0SOMEWlh4z0gV9JEiBB3utnwtakxq5jEAc5T3nQDw3gvw3BToRtDiA1TIQUVaRj6m1LOXgy8efk570kSfRWGdr2wuADii3HuweJG7a_2Lt6pq9TL4Z27_tWzR2tq6fgeZloa_0Ov9YyK79j76pnzdMCOrS9sw1SHnNKyIL7ehYqTnd1hNN1rtCWv3mEXAIzI6-LuAaYJ42QQGyFdbHp9jZCtsrnAweLl6vkBKCpBRE2orbW4v8jQ0tjnLTpHhYiTr8H19_0FCBETLk5WfYiUmJ6ustjxAAAAAAAAAAAAAAAAAAAAAAAAABIiLT0";
+
+MLDsa publicKey = MLDsa.ImportFromPem(
+    File.ReadAllText("ml-dsa-44-public.pem")
+);
+
+string json = Jose.JWT.Decode(token, publicKey);
 ```
 
 ### JWE JSON Serialization support (RFC 7516)
