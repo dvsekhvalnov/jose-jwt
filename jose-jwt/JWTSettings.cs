@@ -1,5 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using System.Security.Cryptography;
 using System.Runtime.InteropServices;
 
 namespace Jose
@@ -35,7 +35,11 @@ namespace Jose
             RegisterJws(JwsAlgorithm.ES384, new Jose.netstandard1_4.EcdsaUsingSha(384));
             RegisterJws(JwsAlgorithm.ES512, new Jose.netstandard1_4.EcdsaUsingSha(521));
 #endif
-
+#if NET10_0_OR_GREATER
+            RegisterJws(JwsAlgorithm.MLDSA44, new MLDsaUsingAlgorithm(MLDsaAlgorithm.MLDsa44));
+            RegisterJws(JwsAlgorithm.MLDSA65, new MLDsaUsingAlgorithm(MLDsaAlgorithm.MLDsa65));
+            RegisterJws(JwsAlgorithm.MLDSA87, new MLDsaUsingAlgorithm(MLDsaAlgorithm.MLDsa87));
+#endif
             // JWA
             RegisterJwa(JweAlgorithm.RSA_OAEP, new RsaKeyManagement(true));
             RegisterJwa(JweAlgorithm.RSA_OAEP_256, new RsaOaepKeyManagement(256));

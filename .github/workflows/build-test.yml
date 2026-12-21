@@ -51,12 +51,28 @@ jobs:
     - name: Clear nuget cache
     # Workaround for https://github.com/actions/setup-dotnet/issues/155
       run: |
-        dotnet clean jose-jwt.sln
+        dotnet clean jose-jwt.sln --framework=${{ matrix.framework }}
         dotnet nuget locals all --clear
 
     - name: Run unit tests
       run: |
         dotnet test jose-jwt.sln --framework=${{ matrix.framework }}
+
+  build-test-mldsa:
+    name: Build and test ML-DSA on .NET 10
+    runs-on: ubuntu-latest
+    steps:
+
+    - name: Check out code onto host
+      uses: actions/checkout@v1
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 10.0.x
+
+    - name: Run ML-DSA unit tests
+      run: dotnet test UnitTests/UnitTests.csproj --framework=net10.0 --filter "FullyQualifiedName~MLDSA44"
 
   build-test-netfx:
     name: Build and test .NET Framework
