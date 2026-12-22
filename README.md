@@ -63,7 +63,7 @@ Library is fully FIPS compliant since v2.1
 | --- | :---: | :---: | :---: | :---: |
 | netcoreapp2.1 | ✅ | ✅ |    |   |
 | netcoreapp3.1 | ✅ | ✅ | ✅ |   |
-| net 10.0      | ✅ | ✅ | ✅ | ✅ |
+| net 10.0      | ✅ | ✅ | ❌ | ❌ |
 | net 8.0       | ✅ | ✅ | ✅ | ✅ |
 | net 5.0       | ✅ | ✅ | ✅ |    |
 | net 4.7       | ✅ |   |    |    |

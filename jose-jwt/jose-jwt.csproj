@@ -14,6 +14,7 @@ Signing:
   - ECDSA signatures with ES256, ES384 and ES512.
   - RSASSA-PKCS1-V1_5 signatures with RS256, RS384 and RS512.
   - RSASSA-PSS signatures (probabilistic signature scheme with appendix) with PS256, PS384 and PS512.
+  - ML-DSA signatures (post-quantum cryptography) with ML-DSA-44, ML-DSA-65, ML-DSA-87.
   - NONE (unprotected) plain text algorithm without integrity protection
 
 Encryption:
@@ -44,14 +45,14 @@ JSON Web Key (RFC 7517):
     <Copyright>Copyright dvsekhvalnov 2014-2026</Copyright>
     <AssemblyTitle>Jose JWT</AssemblyTitle>
     <NeutralLanguage>en-US</NeutralLanguage>
-    <VersionPrefix>5.3.0</VersionPrefix>
+    <VersionPrefix>5.4.0</VersionPrefix>
     <Authors>Dmitry Vsekhvalnov</Authors>
     <TargetFrameworks>net40;net461;net472;netstandard1.4;netstandard2.1;net6.0;net10.0</TargetFrameworks>
     <LangVersion>latest</LangVersion>
     <AssemblyName>jose-jwt</AssemblyName>
     <PackageId>jose-jwt</PackageId>
-    <PackageTags>jose;jwt;json;jwa;jwe;jws;jwk;aes;cbc;gcm;rsa;hmac;sha;rsassa;pss;rsaes;oaep;pkcs1-v1_5;es;elliptic;curve;diffe;hellman;agreement;ecdsa;key wrap;kw;ecdh;pbes;pbes2;pbkdf;pbkdf2;password based encryption;javascript object signing;two phase validation;netcore;clr;coreclr;portable;fips;compliant;open;banking;detached content;unencoded payload;json web key;</PackageTags>
-    <PackageReleaseNotes>Exteded public SDK for custom algorithms. Key utils for P1363 and DER ASN.1 encodings.</PackageReleaseNotes>
+    <PackageTags>jose;jwt;json;jwa;jwe;jws;jwk;aes;cbc;gcm;rsa;hmac;sha;rsassa;pss;rsaes;oaep;pkcs1-v1_5;ml-dsa;es;elliptic;curve;diffe;hellman;agreement;ecdsa;key wrap;kw;ecdh;pbes;pbes2;pbkdf;pbkdf2;password based encryption;javascript object signing;two phase validation;netcore;clr;coreclr;portable;fips;compliant;open;banking;detached content;unencoded payload;json web key;</PackageTags>
+    <PackageReleaseNotes>RFC 9964 support for post-quantum cryptography with ML-DSA signatures.</PackageReleaseNotes>
     <PackageProjectUrl>https://github.com/dvsekhvalnov/jose-jwt</PackageProjectUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <GenerateAssemblyTitleAttribute>false</GenerateAssemblyTitleAttribute>
