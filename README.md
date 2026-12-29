@@ -577,6 +577,34 @@ ECDiffieHellman publicKey=EcdhKey.New(x, y, usage:CngKeyUsages.KeyAgreement);
 string token = Jose.JWT.Encode(payload, publicKey, JweAlgorithm.ECDH_ES_A128KW, JweEncryption.A128GCM);
 ```
 
+To provide additional agreement context binding information parameters `PartyUInfo` and `PartyVInfo` add corresponding [extra headers](To provide additional agreement context binding information parameters PartyUInfo and PartyVInfo add corresponding [extra headers](https://github.com/dvsekhvalnov/jose-jwt#adding-extra-headers).
+
+Please note, library is not responsible for headers base64 encoding, encode headers as necessary before token generation:
+
+```cs
+var payload = new Dictionary<string, object>()
+{
+    { "sub", "mr.x@contoso.com" },
+    { "exp", 1300819380 }
+};
+
+var headers = new Dictionary<string, object>
+{
+    { "apu", "YWxpY2UK" }, // 'alice', base64 encoded
+    { "apv", "Ym9iCg==" }, // 'bob', base64 encoded
+};
+
+byte[] x = { 4, 114, 29, 223, 58, 3, 191, 170, 67, 128, 229, 33, 242, 178, 157, 150, 133, 25, 209, 139, 166, 69, 55, 26, 84, 48, 169, 165, 67, 232, 98, 9 };
+byte[] y = { 131, 116, 8, 14, 22, 150, 18, 75, 24, 181, 159, 78, 90, 51, 71, 159, 214, 186, 250, 47, 207, 246, 142, 127, 54, 183, 72, 72, 253, 21, 88, 53 };
+
+ECDiffieHellman publicKey=EcdhKey.New(x, y, usage:CngKeyUsages.KeyAgreement);
+
+string token = Jose.JWT.Encode(
+    payload, publicKey, 
+    JweAlgorithm.ECDH_ES_A128KW, JweEncryption.A128GCM,
+    extraHeaders: headers
+);
+```
 
 #### PBES2 using HMAC SHA with AES Key Wrap key management family of algorithms
 PBES2-HS256+A128KW, PBES2-HS384+A192KW, PBES2-HS512+A256KW key management requires `string` passphrase to derive key from
