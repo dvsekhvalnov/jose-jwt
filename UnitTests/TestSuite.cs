@@ -2340,7 +2340,7 @@ namespace UnitTests
             Assert.Equal(@"{""exp"":1392553211,""sub"":""alice"",""nbf"":1392552611,""aud"":[""https:\/\/app-one.com"",""https:\/\/app-two.com""],""iss"":""https:\/\/openid.net"",""jti"":""586dd129-a29f-49c8-9de7-454af1155e27"",""iat"":1392552611}", json);
         }
 
-	[Fact]
+        [Fact]
         public void Decrypt_ECDH_ES_A256GCM()
         {
             //given
@@ -2653,6 +2653,51 @@ namespace UnitTests
         {
             //given
             const string token = "eyJhbGciOiJFQ0RILUVTK0EyNTZLVyIsImVuYyI6IkEyNTZHQ00iLCJlcGsiOnsia3R5IjoiRUMiLCJ4IjoiQWFVSjgzYVlOcFR6SHBNbzBtNVhUcWJzY2paaS1FblduVkw5NzRvX0JxUXd0TkZnUTZhUzFsRFdkdDNXWDN0eng3TUhQYzZSRGVYQWU5Q1dPNTl0QzNGNCIsInkiOiJBY041VHUxeFQyLTY0UVJDTGFNeENKN3Z3ei1rWEJVOXJyc280UjQzbkxHby1nekxWUFNfSzlHLUhrUng2ZEdYZFN0TzU1aDh1dGZyS0VvcmJ4a0xLSncwIiwiY3J2IjoiUC01MjEifX0.PKs88yojVwow6Ze91JzEqqmt89jao4oV9MIOZozE_BMvHJX7v-Lc8Q.sFwrdvWcq9RWsUKk.MTb71mjivOOMGawx1KDOA17LeCyOF_oMHVvvukhC4x6WTq3aYYmiTFw13qc9UBuAhq8jx4qbFxBaopVhTjOgZg_i09sISEocgGaC9stfLepN1xfCG21cr7Oescfr18jhlUFI075Ooigu5Bjuv-KSdwxOrmOa-AH6sui23uSz6sGOtuSV3JGE2LxHfqp4JidjdZTBwvBG722x1NnnhEsZ31LD881LgcCvzR9ugB5PflcHun7RMGlouekHxsHWlE96v2PXXA.TqtZn2-plCP9ihqDw7dujw";
+
+            //when
+            string json = Jose.JWT.Decode(token, Ecdh512Private(CngKeyUsages.KeyAgreement));
+
+            //then
+            Console.Out.WriteLine("json = {0}", json);
+
+            Assert.Equal(@"{""exp"":1392553211,""sub"":""alice"",""nbf"":1392552611,""aud"":[""https:\/\/app-one.com"",""https:\/\/app-two.com""],""iss"":""https:\/\/openid.net"",""jti"":""586dd129-a29f-49c8-9de7-454af1155e27"",""iat"":1392552611}", json);
+        }
+
+        [Fact]
+        public void Decrypt_ECDH_ES_A256KW_A256GCM_APU_APV()
+        {
+            //given
+            const string token = "eyJhbGciOiJFQ0RILUVTK0EyNTZLVyIsImVuYyI6IkEyNTZHQ00iLCJhcHUiOiJZV3hwWTJVIiwiYXB2IjoiWW05aSIsImVwayI6eyJrdHkiOiJFQyIsIngiOiJBQXdSeGJtb1RVNzlUbnlfSmdMY1U0am5STFlOU0phdU5fekJoRnBRT0xDeXg0dG1hWWNfSWFsbEJ0MXpyQlUzUEtIc1Z0bHAtejdldnI2LTJ6VGtSVzlXIiwieSI6IkFUSGVMamE0RHdUa000NThPcE9mX3Y5R0FsdlJLSGN5U08xcGp1cHJzb3ltRnBrdVhrYk9XVktUaE9QZ0VwYlZCbmxfcEs2SkVhZThXRHUzZXFsbHpNeGwiLCJjcnYiOiJQLTUyMSJ9fQ.E8rT6hLmRPIwLdMP41otY0XeS9yeJ1KvhHb0-u92tjoRbmnkXqqXIg.PSQcYqyCRV65v8SQ.ulkPFe-KfihW6PEaAmDh9uLCSy1t7JXFBq0K1bQ-lgO-GnTlYnrd-JLQgWxQdSsGPMtXuw__yX-0NjantVQoF85qop2Bn5ZLivau8WsW1UWR9scA4LfG4J4gCgPEI5rfYP4yumKZc0tYgVmOQHgeeNKxGOWTJBx-zKpEMezkgwQShnBS_WgBAbFbpBpfnLsSuAbcpMRnAt6R2y4os7q1IuAdidu3-tgTCkfCaxHGACrSJVzxxvKf9mjmd8z7v5lVzNHiTw.ie4-M7JqNeYkVDrbsdywiQ";
+
+            //when
+            string json = Jose.JWT.Decode(token, Ecdh512Private(CngKeyUsages.KeyAgreement));
+
+            //then
+            Console.Out.WriteLine("json = {0}", json);
+
+            Assert.Equal(@"{""exp"":1392553211,""sub"":""alice"",""nbf"":1392552611,""aud"":[""https:\/\/app-one.com"",""https:\/\/app-two.com""],""iss"":""https:\/\/openid.net"",""jti"":""586dd129-a29f-49c8-9de7-454af1155e27"",""iat"":1392552611}", json);
+        }
+
+        [Fact]
+        public void Decrypt_ECDH_ES_A256KW_A256GCM_APU()
+        {
+            //given
+            const string token = "eyJhbGciOiJFQ0RILUVTK0EyNTZLVyIsImVuYyI6IkEyNTZHQ00iLCJhcHUiOiJZV3hwWTJVIiwiZXBrIjp7Imt0eSI6IkVDIiwieCI6IkFNYUJudHVwUTlmRWRxNFZ5Y1BfMGVtMC1PTW43YUpIQkpzNDI4c2pBeFJZWndqUENwX1pDZDRGajhMY3ZWbTQtN3JzM0hKUm5VbUx3RDlnbkRJV192M3QiLCJ5IjoiQWZ2ai1pYjlqSmdnaFI5RjlJdTlwZmFHQUwyNm1IdTBTaTBkSWV1R05pS056SXVjSHZ3TWVnYVhRN29hNzRTQ3htMWZaZnhIMl8xU2stcFdkVnc3UmFLRCIsImNydiI6IlAtNTIxIn19.KRA-CKBAp4AjnatLhsSRUyY3bWk9PT5cCT3flLvy8F1D3SU9FGpSFg.CsnkBym5Ju9liMI0.EAm-kybHl4I6-gkI0Rx9HnYrU_oHuUf4zTtIH7sJ8F9Xi79YIBHGF0aLd-hCNaTqC4-d7yOWuDWglSRyhIkihrQ6NRKBN80VbsPfKU3xBPrbRBdEF7gdl0ljWLd-kQdJ9y2DfChH1MhbLOJac9wlfZ09iRQxdWdtOEqGM40rq5S8eHPVuPuxhEbDN4Zpn3pfseUyWK14lA-xWk7ykLY3YAgFyQ1BPZWM5_jD6QHPWjRl2u738Tg4M1HKvu8Gv4blajEnUg.wTFnHt7xHRbom7VoiYmHRw";
+
+            //when
+            string json = Jose.JWT.Decode(token, Ecdh512Private(CngKeyUsages.KeyAgreement));
+
+            //then
+            Console.Out.WriteLine("json = {0}", json);
+
+            Assert.Equal(@"{""exp"":1392553211,""sub"":""alice"",""nbf"":1392552611,""aud"":[""https:\/\/app-one.com"",""https:\/\/app-two.com""],""iss"":""https:\/\/openid.net"",""jti"":""586dd129-a29f-49c8-9de7-454af1155e27"",""iat"":1392552611}", json);
+        }
+
+        [Fact]
+        public void Decrypt_ECDH_ES_A256KW_A256GCM_APV()
+        {
+            //given
+            const string token = "eyJhbGciOiJFQ0RILUVTK0EyNTZLVyIsImVuYyI6IkEyNTZHQ00iLCJhcHYiOiJZbTlpIiwiZXBrIjp7Imt0eSI6IkVDIiwieCI6IkFIOGs4YjRvUFExalRPcUgwcHZScE1iZ3dIN2I2LXptd05hcUNxdmgycWYxUWk2OGx0cEJnQXVzTXBTWDZ6RmcxanZHcGViVXZpeUI1UTJjeVlnSEVyUGYiLCJ5IjoiQU5sbVBLZHhSc3I2Mjg5QjJ3ajhqbzBBZzBFN3hnWmdYejg3X2MtdW5iUHh0Rjd3NDVOQkhfb1FLR1RLTk0zS25MVFdlci1CMUpMRWFGUk9yQlVXR0ZJOCIsImNydiI6IlAtNTIxIn19.babGKXLGH7WxZW3O8e-CaRbst7avrIj6dzTgHB5PevV9bSG4IghT2w.AMCEi8hcUt8aesOU.EcNWp-HkyT8G6_0X_buO80Epv-qXRyWZfmMW7ix5HpweYlsJGn8fgUhVQIimArpdm0Ytwaoh3Ci7jo0GvRQgzHQ5PsEzq_6KRYytx4bk5nLalro-Rm-Xe5-PzW8tgRnqpw9Qoc9SBorvBGJnhVuOjbtdvcpit0AJt0JGg0AtpgwBoftp8X6ZjJbOcfM504RvDYfDRR2cwILq_joYYRtTrbzmvnbcaW_fUWDNCg7Mx91sBcQf0bu3XyQ1ni46nqV3HlXyNA.A0Gjr97QWqiI8OfZ1evVmA";
 
             //when
             string json = Jose.JWT.Decode(token, Ecdh512Private(CngKeyUsages.KeyAgreement));
@@ -3644,6 +3689,109 @@ namespace UnitTests
 
             Assert.Equal(5, parts.Length); //Make sure 5 parts
             Assert.Equal(351, parts[0].Length); //Header size
+            Assert.Equal(54, parts[1].Length); //CEK size
+            Assert.Equal(16, parts[2].Length); //IV size
+            Assert.Equal(262, parts[3].Length); //cipher text size
+            Assert.Equal(22, parts[4].Length); //auth tag size
+
+            Assert.Equal(json, Jose.JWT.Decode(token, Ecdh512Private(CngKeyUsages.KeyAgreement)));
+        }
+
+        [Fact]
+        public void Encrypt_ECDH_ES_A256KW_A256GCM_APU_APV()
+        {
+            //given
+            const string json = @"{""exp"":1389189552,""sub"":""alice"",""nbf"":1389188952,""aud"":[""https:\/\/app-one.com"",""https:\/\/app-two.com""],""iss"":""https:\/\/openid.net"",""jti"":""e543edf6-edf0-4348-8940-c4e28614d463"",""iat"":1389188952}";
+
+            var headers = new Dictionary<string, object>
+            {
+                { "apu", "YWxpY2UK" }, // alice
+                { "apv", "Ym9iCg==" }, // bob
+            };
+                
+            //when
+            string token = Jose.JWT.Encode(
+                json,
+                Ecdh512Public(CngKeyUsages.KeyAgreement),
+                JweAlgorithm.ECDH_ES_A256KW, JweEncryption.A256GCM,
+                extraHeaders: headers
+            );
+
+            //then
+            Console.Out.WriteLine("ECDH-ES+A256KW A256GCM APU+APV = {0}", token);
+
+            string[] parts = token.Split('.');
+
+            Assert.Equal(5, parts.Length); //Make sure 5 parts
+            Assert.Equal(396, parts[0].Length); //Header size
+            Assert.Equal(54, parts[1].Length); //CEK size
+            Assert.Equal(16, parts[2].Length); //IV size
+            Assert.Equal(262, parts[3].Length); //cipher text size
+            Assert.Equal(22, parts[4].Length); //auth tag size
+
+            Assert.Equal(json, Jose.JWT.Decode(token, Ecdh512Private(CngKeyUsages.KeyAgreement)));
+        }
+
+        [Fact]
+        public void Encrypt_ECDH_ES_A256KW_A256GCM_APU()
+        {
+            //given
+            const string json = @"{""exp"":1389189552,""sub"":""alice"",""nbf"":1389188952,""aud"":[""https:\/\/app-one.com"",""https:\/\/app-two.com""],""iss"":""https:\/\/openid.net"",""jti"":""e543edf6-edf0-4348-8940-c4e28614d463"",""iat"":1389188952}";
+
+            var headers = new Dictionary<string, object>
+            {
+                { "apu", "YWxpY2UK" }, // alice
+            };
+                
+            //when
+            string token = Jose.JWT.Encode(
+                json,
+                Ecdh512Public(CngKeyUsages.KeyAgreement),
+                JweAlgorithm.ECDH_ES_A256KW, JweEncryption.A256GCM,
+                extraHeaders: headers
+            );
+
+            //then
+            Console.Out.WriteLine("ECDH-ES+A256KW A256GCM APU = {0}", token);
+
+            string[] parts = token.Split('.');
+
+            Assert.Equal(5, parts.Length); //Make sure 5 parts
+            Assert.Equal(374, parts[0].Length); //Header size
+            Assert.Equal(54, parts[1].Length); //CEK size
+            Assert.Equal(16, parts[2].Length); //IV size
+            Assert.Equal(262, parts[3].Length); //cipher text size
+            Assert.Equal(22, parts[4].Length); //auth tag size
+
+            Assert.Equal(json, Jose.JWT.Decode(token, Ecdh512Private(CngKeyUsages.KeyAgreement)));
+        }
+
+        [Fact]
+        public void Encrypt_ECDH_ES_A256KW_A256GCM_APV()
+        {
+            //given
+            const string json = @"{""exp"":1389189552,""sub"":""alice"",""nbf"":1389188952,""aud"":[""https:\/\/app-one.com"",""https:\/\/app-two.com""],""iss"":""https:\/\/openid.net"",""jti"":""e543edf6-edf0-4348-8940-c4e28614d463"",""iat"":1389188952}";
+
+            var headers = new Dictionary<string, object>
+            {
+                { "apv", "Ym9iCg==" }, // bob
+            };
+                
+            //when
+            string token = Jose.JWT.Encode(
+                json,
+                Ecdh512Public(CngKeyUsages.KeyAgreement),
+                JweAlgorithm.ECDH_ES_A256KW, JweEncryption.A256GCM,
+                extraHeaders: headers
+            );
+
+            //then
+            Console.Out.WriteLine("ECDH-ES+A256KW A256GCM APV = {0}", token);
+
+            string[] parts = token.Split('.');
+
+            Assert.Equal(5, parts.Length); //Make sure 5 parts
+            Assert.Equal(374, parts[0].Length); //Header size
             Assert.Equal(54, parts[1].Length); //CEK size
             Assert.Equal(16, parts[2].Length); //IV size
             Assert.Equal(262, parts[3].Length); //cipher text size
