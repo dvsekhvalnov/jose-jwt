@@ -577,7 +577,7 @@ ECDiffieHellman publicKey=EcdhKey.New(x, y, usage:CngKeyUsages.KeyAgreement);
 string token = Jose.JWT.Encode(payload, publicKey, JweAlgorithm.ECDH_ES_A128KW, JweEncryption.A128GCM);
 ```
 
-To provide additional agreement context binding information parameters `PartyUInfo` and `PartyVInfo` add corresponding [extra headers](To provide additional agreement context binding information parameters PartyUInfo and PartyVInfo add corresponding [extra headers](https://github.com/dvsekhvalnov/jose-jwt#adding-extra-headers).
+To provide additional agreement context binding information parameters `PartyUInfo` and `PartyVInfo` add corresponding [extra headers](https://github.com/dvsekhvalnov/jose-jwt#adding-extra-headers).
 
 Please note, library is not responsible for headers base64 encoding, encode headers as necessary before token generation:
 
